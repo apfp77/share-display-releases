@@ -57,32 +57,31 @@ caffeinate -d ~/Desktop/imac_viewer
 확장 모니터로 사용하려면 Windows에 가상 모니터가 필요합니다.
 - 오픈소스 **Virtual Display Driver (MikeTheTech VDD)** 또는 **Parsec VDD** 설치 (또는 물리적 HDMI/DP 더미 플러그 연결).
 
-### 다운로드 및 실행 (`Desktop\win_sender` 저장 — PowerShell)
+### 다운로드 및 바로 실행 (`Desktop\win_sender` 저장 — PowerShell)
 
 ```powershell
 curl.exe -fL https://github.com/apfp77/share-display-releases/releases/download/latest/win_sender-windows-x64.zip -o "$HOME\Desktop\win_sender-windows-x64.zip"
 Expand-Archive -Path "$HOME\Desktop\win_sender-windows-x64.zip" -DestinationPath "$HOME\Desktop\win_sender" -Force
 Remove-Item "$HOME\Desktop\win_sender-windows-x64.zip"
+& "$HOME\Desktop\win_sender\win_sender.exe"
+```
+
+- 실행하면 콘솔에서 `iMac IP → 포트(Enter=9999) → (다중 모니터 시) 모니터 번호(Enter=자동) → 일회용 PIN`을 차례로 입력받습니다.
+- 이미 내려받은 경우 탐색기에서 **`Desktop\win_sender\win_sender.exe`를 더블클릭**하거나 아래 명령으로 바로 재실행하세요.
+
+```powershell
+# 바로 재실행 (대화형 입력)
+& "$HOME\Desktop\win_sender\win_sender.exe"
+
+# 연결된 모니터 목록만 확인
+& "$HOME\Desktop\win_sender\win_sender.exe" --list-displays
 ```
 
 > 브라우저로 내려받아 Windows SmartScreen 경고가 뜨는 경우 PowerShell에서 `Unblock-File "$HOME\Desktop\win_sender\win_sender.exe"`를 1회 실행하세요.
 
-```powershell
-# 0) 가장 간편한 실행: 탐색기에서 win_sender.exe 더블클릭 (IP·포트·모니터·PIN 차례로 입력)
-
-# 1) 감지된 모니터 목록 및 기본 자동 선택 대상 확인
-& "$HOME\Desktop\win_sender\win_sender.exe" --list-displays
-
-# 2) 기본 실행 (가상/보조 모니터 자동 선택, 기본 포트 9999)
-& "$HOME\Desktop\win_sender\win_sender.exe" <iMac_IP>
-
-# 3) 포트 및 특정 모니터 번호 지정
-& "$HOME\Desktop\win_sender\win_sender.exe" <iMac_IP> 9999 --display 1
-```
-
 ### 실행 시 동작
 
-- 실행 직후 콘솔에 `iMac에 표시된 PIN 입력:` 프롬프트가 나타나며(입력 내용 비표시), iMac 화면에 표시된 일회용 PIN을 입력하면 송출이 시작됩니다(대소문자·하이픈 `-` 자동 정규화).
+- 일회용 PIN은 화면에 표시되지 않으며(대소문자·하이픈 `-` 자동 정규화), 인증 완료 후 송출이 시작됩니다.
 - Windows **설정 → 시스템 → 디스플레이**에서 가상 모니터의 배치나 해상도를 바꾸면 송출 해상도(최대 4K `3840×2160`)와 비트레이트가 자동으로 재초기화됩니다.
 - **종료**: 콘솔에서 `Ctrl + C`
 
@@ -97,18 +96,17 @@ Remove-Item "$HOME\Desktop\win_sender-windows-x64.zip"
 ### 다운로드 및 바로 실행 (`~/Desktop` 저장 — Gatekeeper 경고 없음)
 
 ```bash
-curl -fL https://github.com/apfp77/share-display-releases/releases/download/latest/mac_sender-macos-universal.tar.gz | tar -xz -C ~/Desktop && chmod 700 ~/Desktop/mac_sender && ~/Desktop/mac_sender <iMac_IP>
+curl -fL https://github.com/apfp77/share-display-releases/releases/download/latest/mac_sender-macos-universal.tar.gz | tar -xz -C ~/Desktop && chmod 700 ~/Desktop/mac_sender && ~/Desktop/mac_sender
 ```
 
-- 기본 포트는 `9999`이며, 포트를 바꾸려면 IP 뒤에 붙이세요(예: `~/Desktop/mac_sender <iMac_IP> 8888`).
+- 실행하면 터미널에서 `iMac IP → 포트(Enter=9999) → 일회용 PIN`을 차례로 입력받습니다.
 
 ### 이미 내려받은 파일 재실행 시
 
-- 바탕화면의 **`mac_sender` 파일을 더블클릭**하면 터미널이 열리며 `iMac IP → 포트(Enter=9999) → 일회용 PIN`을 차례로 입력해 바로 연결할 수 있습니다.
-- 터미널에서 직접 실행할 수도 있습니다:
+- 바탕화면의 **`mac_sender` 파일을 더블클릭**하거나 터미널에서 아래 명령으로 바로 실행하세요:
 
 ```bash
-~/Desktop/mac_sender <iMac_IP>
+~/Desktop/mac_sender
 ```
 
 > **브라우저로 직접 내려받아 Gatekeeper 경고가 뜨는 경우** (최초 1회만 실행):
@@ -116,12 +114,12 @@ curl -fL https://github.com/apfp77/share-display-releases/releases/download/late
 > tar -xzf ~/Downloads/mac_sender-macos-universal.tar.gz -C ~/Desktop
 > xattr -dr com.apple.quarantine ~/Desktop/mac_sender
 > chmod 700 ~/Desktop/mac_sender
-> ~/Desktop/mac_sender <iMac_IP>
+> ~/Desktop/mac_sender
 > ```
 
 ### 실행 시 동작
 
-- 터미널에 `iMac에 표시된 PIN 입력:` 프롬프트가 나타나며(비표시 입력), iMac 화면의 일회용 PIN을 입력해 인증이 완료되면 가상 확장 모니터(`iMac Virtual Display`)가 자동 생성되고 송출이 시작됩니다.
+- `iMac IP`, `포트`(Enter 시 `9999`), `일회용 PIN`(비표시 입력)을 입력해 인증이 완료되면 가상 확장 모니터(`iMac Virtual Display`)가 자동 생성되고 송출이 시작됩니다.
 - 맥북 **시스템 설정 → 디스플레이**에서 가상 모니터 배치와 해상도를 변경하면 송출 해상도(최대 4K HiDPI 2x)와 동적 화질(비트레이트·FPS)이 재연결 없이 자동 연동됩니다.
 - **종료**: 터미널에서 `Ctrl + C` (송출 중단 및 가상 디스플레이 자동 제거)
 
