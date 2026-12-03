@@ -68,6 +68,8 @@ Remove-Item "$HOME\Desktop\win_sender-windows-x64.zip"
 > 브라우저로 내려받아 Windows SmartScreen 경고가 뜨는 경우 PowerShell에서 `Unblock-File "$HOME\Desktop\win_sender\win_sender.exe"`를 1회 실행하세요.
 
 ```powershell
+# 0) 가장 간편한 실행: 탐색기에서 win_sender.exe 더블클릭 (IP·포트·모니터·PIN 차례로 입력)
+
 # 1) 감지된 모니터 목록 및 기본 자동 선택 대상 확인
 & "$HOME\Desktop\win_sender\win_sender.exe" --list-displays
 
@@ -101,6 +103,9 @@ curl -fL https://github.com/apfp77/share-display-releases/releases/download/late
 - 기본 포트는 `9999`이며, 포트를 바꾸려면 IP 뒤에 붙이세요(예: `~/Desktop/mac_sender <iMac_IP> 8888`).
 
 ### 이미 내려받은 파일 재실행 시
+
+- 바탕화면의 **`mac_sender` 파일을 더블클릭**하면 터미널이 열리며 `iMac IP → 포트(Enter=9999) → 일회용 PIN`을 차례로 입력해 바로 연결할 수 있습니다.
+- 터미널에서 직접 실행할 수도 있습니다:
 
 ```bash
 ~/Desktop/mac_sender <iMac_IP>
