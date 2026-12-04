@@ -106,7 +106,11 @@ curl -fL https://github.com/apfp77/share-display-releases/releases/download/late
 - 바탕화면의 **`mac_sender` 파일을 더블클릭**하거나 터미널에서 아래 명령으로 바로 실행하세요:
 
 ```bash
+# 대화형 실행 (IP·포트·PIN 차례로 입력)
 ~/Desktop/mac_sender
+
+# 처음부터 여러 대의 iMac에 동시 연결
+~/Desktop/mac_sender <iMac1_IP> <iMac2_IP>
 ```
 
 > **브라우저로 직접 내려받아 Gatekeeper 경고가 뜨는 경우** (최초 1회만 실행):
@@ -117,11 +121,24 @@ curl -fL https://github.com/apfp77/share-display-releases/releases/download/late
 > ~/Desktop/mac_sender
 > ```
 
+### 여러 대의 iMac 동시 연결 (실행 중 추가/해제)
+
+`mac_sender`를 2개 따로 실행하면 macOS 화면 캡처(`ScreenCaptureKit`) 세션이 서로 충돌합니다. **이미 실행 중인 `mac_sender` 터미널 창**에서 아래 명령어를 입력하면 기존 연결을 끊지 않고 새 iMac을 추가·해제할 수 있습니다.
+
+| 명령어 | 설명 |
+| --- | --- |
+| `add` 또는 `add <IP[:포트]>` | 기존 송출을 유지한 채 새 iMac 추가 연결 (PIN 비표시 입력) |
+| `list` | 현재 연결된 iMac 목록 및 상태(해상도·FPS·비트레이트) 확인 |
+| `remove <번호 또는 IP>` | 특정 iMac 연결만 해제 (나머지 연결 유지) |
+| `help` | 명령어 안내 표시 |
+| `quit` (또는 `Ctrl + C`) | 모든 연결 및 가상 디스플레이 종료 |
+
 ### 실행 시 동작
 
-- `iMac IP`, `포트`(Enter 시 `9999`), `일회용 PIN`(비표시 입력)을 입력해 인증이 완료되면 가상 확장 모니터(`iMac Virtual Display`)가 자동 생성되고 송출이 시작됩니다.
+- `iMac IP`, `포트`(Enter 시 `9999`), `일회용 PIN`(비표시 입력)을 입력해 인증이 완료되면 대상별 고유 이름(`iMac Virtual Display (<IP>)`)의 가상 확장 모니터가 자동 생성되고 송출이 시작됩니다. (같은 IP에 재접속하면 macOS가 기존 배치와 해상도를 그대로 기억합니다.)
 - 맥북 **시스템 설정 → 디스플레이**에서 가상 모니터 배치와 해상도를 변경하면 송출 해상도(최대 4K HiDPI 2x)와 동적 화질(비트레이트·FPS)이 재연결 없이 자동 연동됩니다.
-- **종료**: 터미널에서 `Ctrl + C` (송출 중단 및 가상 디스플레이 자동 제거)
+- **잠자기/잠금 자동 재개**: 화면 잠금이나 짧은 절전에서 깨어나면 TCP 연결이 유지된 경우 자동으로 송출을 재개합니다. (긴 잠자기로 수신기가 세션을 닫은 경우 깨어날 때 연결 종료를 안내합니다.)
+- **종료**: 터미널에서 `quit` 또는 `Ctrl + C` (송출 중단 및 가상 디스플레이 자동 제거)
 
 ---
 
